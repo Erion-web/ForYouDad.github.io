@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You, Dad</title>
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color-scheme: light dark;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: radial-gradient(circle at top, #f4f4f4, #dcdcdc);
+      }
+
+      .card {
+        max-width: 480px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 18px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+        padding: 24px 22px 18px;
+        text-align: center;
+      }
+
+      .title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        letter-spacing: 0.03em;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+        opacity: 0.7;
+        margin-bottom: 22px;
+      }
+
+      .quote {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 28px;
+        padding: 0 4px;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadeInUp 0.4s ease-out forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        background: #111827;
+        color: #f9fafb;
+        transition: transform 0.1s ease, box-shadow 0.1s ease,
+          background 0.15s ease;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.35);
+      }
+
+      .button:active {
+        transform: translateY(1px) scale(0.99);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.4);
+      }
+
+      .footer {
+        margin-top: 16px;
+        font-size: 0.8rem;
+        opacity: 0.6;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: radial-gradient(circle at top, #020617, #020617);
+        }
+
+        .card {
+          background: rgba(15, 23, 42, 0.98);
+          color: #f9fafb;
+        }
+
+        .button {
+          background: #f9fafb;
+          color: #020617;
+          box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1 class="title">For You, Dad</h1>
+      <p class="subtitle">Scan · read · smile</p>
+
+      <p id="quote" class="quote"></p>
+
+      <button id="new-quote-btn" class="button" type="button">
+        New message
+      </button>
+
+      <p class="footer">With love, your son.</p>
+    </main>
+
+    <script>
+      const quotes = [
+        "You were my first anchor, and you still are.",
+        "Your guidance shaped the man I’m becoming.",
+        "Everything strong in me started with you.",
+        "You taught me how to stand tall in a loud world.",
+        "A son grows, but a father stays in his foundation.",
+        "Your love gave me courage before I knew the word.",
+        "I learned confidence by watching you walk through life.",
+        "You gave me the kind of stability money can’t buy.",
+        "My wins are echoes of your lessons.",
+        "Wherever I go, your influence travels with me.",
+        "You weren’t perfect — you were real. And that’s what I needed.",
+        "You showed me that strength is quiet, not loud.",
+        "You always believed I could be more than my fears.",
+        "You taught me resilience without ever naming it.",
+        "Your presence was the safest place I knew.",
+        "A father’s love is the first armor a son wears.",
+        "Every good decision I make has a piece of you in it.",
+        "You taught me responsibility by living it, not preaching it.",
+        "You didn’t just raise me — you centered me.",
+        "I’ll spend my life honoring the man who raised me.",
+        "We didn’t have everything, but we had each other.",
+        "Our memories are worth more than anything we could own.",
+        "I grew up rich in the things that matter.",
+        "The older I get, the more I understand your sacrifices.",
+        "You gave me stability long before I knew the word for it.",
+        "Thank you for every moment you chose to stay.",
+        "The best parts of my childhood have your fingerprints on them.",
+        "I didn’t realize it then, but you were my hero all along.",
+        "The smallest moments with you became the biggest memories for me.",
+        "You were the consistency the world couldn’t give me.",
+        "You made the ordinary days feel safe.",
+        "I carry our memories like treasures.",
+        "Growing up makes me appreciate you more with every year.",
+        "You never let me feel alone, even when life was heavy.",
+        "Time passes, but your lessons don’t fade.",
+        "Everything I value started with something you taught.",
+        "We lived simple moments that became golden memories.",
+        "You gave me love in ways I only understand now.",
+        "You protected my childhood more than you protected yourself.",
+        "Thank you for always choosing family first.",
+        "Your belief in me built my belief in myself.",
+        "You taught me that effort beats excuses.",
+        "You raised me to chase goals, not comfort.",
+        "Your discipline showed me the path, long before I walked it.",
+        "Hard work sounds like your voice in my mind.",
+        "Every ambition I have is rooted in what you taught.",
+        "I chase excellence because you showed me what it looks like.",
+        "You taught me to finish things, not just start them.",
+        "You raised me to build, not wait.",
+        "Success feels better when you know where you came from.",
+        "Your work ethic didn’t just influence me — it shaped me.",
+        "You showed me what a good man can build with consistency.",
+        "You raised me to think long-term, not short-term.",
+        "Your example made me hungry for more.",
+        "You taught me the value of patience before I understood its reward.",
+        "I follow dreams because you taught me courage.",
+        "You showed me that effort is a love language.",
+        "I don’t fear challenges because you taught me how to face them.",
+        "You raised me to rise every time I fall.",
+        "Your lessons became the blueprint for my future.",
+        "If I am someone you can be proud of, then I’ve won.",
+        "A son’s biggest achievement is making his father smile.",
+        "I want to become the kind of man you are.",
+        "Your pride means more to me than any award.",
+        "One “I’m proud of you” from you lasts a lifetime.",
+        "Every compliment you gave me became fuel.",
+        "You raised me to be strong without losing softness.",
+        "You gave me room to grow and space to learn.",
+        "I became myself because you let me.",
+        "You guided me without controlling me — that’s rare.",
+        "You pushed me without breaking me.",
+        "You believed in my dreams even when they were bigger than me.",
+        "Your presence made everything feel possible.",
+        "You taught me that love requires action.",
+        "I hope I make you proud, because you deserve that.",
+        "You shaped my character more than any school ever could.",
+        "I respect you for the man you are, not just the father you’ve been.",
+        "Your love taught me loyalty.",
+        "Your support gave me wings, not walls.",
+        "You raised me to be a man you can trust.",
+        "You were my first example of strength and kindness.",
+        "My foundation is built on your lessons.",
+        "You didn’t just teach me how to live — you taught me why.",
+        "Every chapter of my life has your influence in it.",
+        "You raised me to be responsible long before I understood the word.",
+        "Your voice is the one that still guides my choices.",
+        "I found direction because you gave me purpose.",
+        "Your sacrifices built doors for my future.",
+        "You taught me to stay humble, work hard, and love deeply.",
+        "You shaped my values with your actions, not your words.",
+        "Your example taught me what a good man truly is.",
+        "You gave me strength without taking away my softness.",
+        "My dreams stand on the foundation you built.",
+        "You raised me to show up, even when life is heavy.",
+        "Because of you, I know how to be loyal, strong, and kind.",
+        "You taught me to take responsibility instead of making excuses.",
+        "You built a future inside me before I ever built anything outside.",
+        "You gave me more than a childhood — you gave me direction.",
+        "I’m becoming the man you taught me to be.",
+        "I carry your lessons into every tomorrow.",
+      ];
+
+      const quoteElement = document.getElementById("quote");
+      const newQuoteBtn = document.getElementById("new-quote-btn");
+      const LAST_INDEX_KEY = "dad-qr-last-quote-index";
+
+      function getRandomIndex() {
+        if (quotes.length === 1) return 0;
+        const last = Number(localStorage.getItem(LAST_INDEX_KEY));
+        let index = Math.floor(Math.random() * quotes.length);
+        // avoid repeating the same quote twice in a row
+        if (!Number.isNaN(last) && quotes.length > 1) {
+          while (index === last) {
+            index = Math.floor(Math.random() * quotes.length);
+          }
+        }
+        localStorage.setItem(LAST_INDEX_KEY, index.toString());
+        return index;
+      }
+
+      function showRandomQuote() {
+        const index = getRandomIndex();
+        // restart the fade animation
+        quoteElement.style.animation = "none";
+        // trigger reflow
+        void quoteElement.offsetWidth;
+        quoteElement.textContent = quotes[index];
+        quoteElement.style.animation = "";
+        quoteElement.style.animation = "fadeInUp 0.4s ease-out forwards";
+      }
+
+      document.addEventListener("DOMContentLoaded", showRandomQuote);
+      newQuoteBtn.addEventListener("click", showRandomQuote);
+    </script>
+  </body>
+</html>
